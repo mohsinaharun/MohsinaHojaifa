@@ -331,7 +331,7 @@
   </main>
 
   <audio id="nasheed" src="./Abeer_Nehme_-_-_Bi_Saraha_(mp3.pm).mp3" loop preload="none"></audio>
-  <button class="music-toggle" id="music-toggle" type="button" aria-label="Play nasheed" aria-pressed="false" title="Play nasheed">
+  <button class="music-toggle" id="music-toggle" type="button" aria-label="Play music" aria-pressed="false" title="Play music">
     <svg id="music-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 10v4h3l4 3V7l-4 3H5Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M16 9a4 4 0 0 1 0 6m2-8a7 7 0 0 1 0 10" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
   </button>
   <div class="music-tip" id="music-tip" role="status">A quiet song is playing. Tap to pause.</div>
@@ -451,8 +451,8 @@
       audio.volume = 0;
       let fadeTimer;
       function setMusicIcon(playing) {
-        musicToggle.setAttribute('aria-label', playing ? 'Pause nasheed' : 'Play nasheed');
-        musicToggle.setAttribute('title', playing ? 'Pause nasheed' : 'Play nasheed');
+        musicToggle.setAttribute('aria-label', playing ? 'Pause music' : 'Play music');
+        musicToggle.setAttribute('title', playing ? 'Pause music' : 'Play music');
         musicToggle.setAttribute('aria-pressed', String(playing));
         document.getElementById('music-icon').innerHTML = playing
           ? '<path d="M5 10v4h3l4 3V7l-4 3H5Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M16 9a4 4 0 0 1 0 6m2-8a7 7 0 0 1 0 10" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>'
@@ -482,7 +482,7 @@
         } catch (_) {
           musicWanted = false;
           setMusicIcon(false);
-          musicTip.textContent = 'The nasheed could not be loaded. Check your connection.';
+          musicTip.textContent = 'The song could not be loaded. Check your connection.';
           musicTip.classList.add('is-visible');
         }
       }
@@ -497,7 +497,7 @@
         gate.classList.add('is-opening');
         window.setTimeout(() => { gate.hidden = true; }, 1450);
         startMusic();
-        musicTip.textContent = 'A quiet nasheed is playing. Tap to pause.';
+        musicTip.textContent = 'A quiet song is playing. Tap to pause.';
         musicTip.classList.add('is-visible');
         window.setTimeout(() => musicTip.classList.remove('is-visible'), 4400);
       });
