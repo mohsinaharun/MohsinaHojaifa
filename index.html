@@ -357,7 +357,7 @@
       const WEDDING = {
         date: '2027-01-22T19:00:00+06:00',
         venue: 'The Green Lounge, Rupayan Trade Center, 18th Floor, 114 Kazi Nazrul Islam Ave, Dhaka 1000',
-        rsvp: '01859920309',
+        rsvp: '01859920799',
         secondRsvp: '01715106122'
       };
 
@@ -490,7 +490,9 @@
         musicWanted = false;
         try { sessionStorage.setItem('mh-music', 'paused'); } catch (_) { /* Session storage is optional. */ }
         setMusicIcon(false);
-        fadeTo(0, true);
+        window.clearInterval(fadeTimer);
+        audio.pause();
+        try { audio.volume = 0; } catch (_) { /* Some mobile browsers ignore volume. */ }
       }
       openButton.addEventListener('click', () => {
         document.body.classList.remove('gate-closed');
@@ -508,7 +510,9 @@
       });
       document.addEventListener('visibilitychange', () => {
         if (document.hidden && musicWanted && !audio.paused) {
-          fadeTo(0, true);
+          window.clearInterval(fadeTimer);
+          audio.pause();
+          try { audio.volume = 0; } catch (_) { /* Some mobile browsers ignore volume. */ }
         } else if (!document.hidden && musicWanted && audio.paused && !gate.hidden && !gate.classList.contains('is-opening')) {
           startMusic();
         } else if (!document.hidden && musicWanted && audio.paused && gate.hidden) {
